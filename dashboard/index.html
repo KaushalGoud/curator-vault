@@ -4,16 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CuratorVault — Curated Liquidity</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=13" />
+  <link rel="stylesheet" href="./style.css?v=20" />
 </head>
 <body class="pre-app">
   <div class="shell">
     <header class="topbar">
       <div class="brand">
-        <div class="logo">CV</div>
+        <span class="logo"><img src="./assets/logo.svg?v=20" alt="" /></span>
         <div>
           <h1>CuratorVault</h1>
           <p>Curated liquidity, measured on-chain</p>
@@ -29,12 +30,17 @@
     <section id="page-landing" class="landing">
       <div class="landing-grid">
         <div class="landing-copy">
-          <div class="eyebrow">UHI11 · curated liquidity</div>
+          <div class="eyebrow"><span class="live-dot"></span> UHI11 · curated liquidity</div>
           <h2>Capital follows measured performance.</h2>
           <p>CuratorVault turns alpha versus HODL into an on-chain reputation score. Depositors allocate with readable limits; curators earn more capital by managing well.</p>
           <div class="landing-actions">
             <button id="landingConnectBtn" class="btn btn-primary">Connect wallet to continue</button>
             <span id="landingWallet" class="landing-wallet">No wallet connected</span>
+          </div>
+          <div class="signal-strip">
+            <span><i class="live-dot"></i> Live on Sepolia</span>
+            <span>Hook-enforced guardrails</span>
+            <span>No real funds</span>
           </div>
           <div class="landing-points">
             <div><span>01</span><strong>Measure</strong><small>Alpha is calculated from real vault accounting.</small></div>
@@ -90,7 +96,8 @@
           <button id="switchNetworkBtn" class="btn small">Switch to Sepolia</button>
         </div>
         <div id="tokenBanner" class="banner" hidden>
-          <span id="tokenBannerText">No test tokens detected.</span>
+          <span id="tokenBannerText">No test tokens detected. Mint 1000 of each token to try the flows.</span>
+          <button id="mintTokensBtn" class="btn small">Mint test tokens</button>
         </div>
 
         <section id="page-explore" class="page active">
@@ -312,6 +319,7 @@
                 <label>Deadline (minutes)<input id="depositDeadline" type="number" value="60" /></label>
               </div>
               <div class="inline-actions">
+                <button id="mintDepositBtn" class="btn depositor-only">Mint test tokens</button>
                 <button id="approve0Btn" class="btn depositor-only">Approve T0</button>
                 <button id="approve1Btn" class="btn depositor-only">Approve T1</button>
               </div>
@@ -473,7 +481,10 @@
               </label>
               <label>Swap amount<input id="swapAmount" type="number" value="50" /></label>
             </div>
-            <button id="simulateBtn" class="btn btn-primary curator-only">Simulate price move</button>
+            <div class="inline-actions">
+              <button id="mintSimBtn" class="btn curator-only">Mint test tokens</button>
+              <button id="simulateBtn" class="btn btn-primary curator-only">Simulate price move</button>
+            </div>
           </div>
         </section>
 
@@ -543,6 +554,6 @@
   </div>
 
   <div id="status" class="status" aria-live="polite"></div>
-  <script type="module" src="./app.js?v=13"></script>
+  <script type="module" src="./app.js?v=20"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@ const SWAP_HELPER_ABI = await (await fetch("./abis/SwapHelper.json")).json();
 const ERC20_ABI = [
   "function approve(address spender, uint256 amount) returns (bool)",
   "function balanceOf(address account) view returns (uint256)",
+  "function mint(address to, uint256 amount)",
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -611,7 +612,7 @@ async function refresh() {
     const noTokens = !!userAddress && bal0 === 0n && bal1 === 0n && shares === 0n;
     $("tokenBanner").hidden = !noTokens;
     $("tokenBannerText").textContent = noTokens
-      ? "This wallet has no test T0/T1 or vault shares. Use the Sepolia test tokens from the deployment to try the flows."
+      ? "This wallet has no test T0/T1 or vault shares. Mint 1000 of each token to try the flows."
       : "";
 
     $("posShares").textContent = pretty(shares);
@@ -803,6 +804,16 @@ async function write(fn, label) {
   }
 }
 
+async function mintTestTokens() {
+  if (!userAddress) { status("Connect wallet first", "error"); return; }
+  if (!(await checkNetwork())) { status("Switch to Sepolia first", "error"); return; }
+  const amount = parseUnits("1000", 18);
+  const c = contracts();
+  if (!(await write(async () => c.token0.mint(userAddress, amount), "Mint T0"))) return;
+  if (!(await write(async () => c.token1.mint(userAddress, amount), "Mint T1"))) return;
+  status("1000 T0 and 1000 T1 minted to your wallet", "success");
+}
+
 document.querySelectorAll(".nav-item").forEach((b) => { b.onclick = () => setActivePage(b.dataset.page); });
 $("backExploreBtn").onclick = () => setActivePage("explore");
 $("curatorSearch").oninput = renderCuratorDirectory;
@@ -819,6 +830,7 @@ $("trackCuratorBtn").onclick = async () => {
   else status("Curator added to tracking", "success");
 };
 $("switchNetworkBtn").onclick = switchNetwork;
+["mintTokensBtn", "mintDepositBtn", "mintSimBtn"].forEach((id) => { $(id).onclick = mintTestTokens; });
 
 $("connectBtn").onclick = connect;
 $("landingConnectBtn").onclick = connect;
@@ -955,6 +967,43 @@ $("registerVaultBtn").onclick = async () => {
   await write(async () => contracts().registry.registerVault(cfg("strategyAddr"), cfg("vaultAddr")), "Register vault");
 };
 
+function enhanceInteractions() {
+  const surfaces = document.querySelectorAll(".card, .kpi, .position-stat, .landing-card, .role-option");
+  surfaces.forEach((el) => {
+    el.addEventListener("pointermove", (event) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      el.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    });
+  });
+  document.querySelectorAll(".btn").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      const rect = btn.getBoundingClientRect();
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.left = `${event.clientX - rect.left}px`;
+      ripple.style.top = `${event.clientY - rect.top}px`;
+      btn.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    surfaces.forEach((el) => {
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+  }
+}
+
+enhanceInteractions();
 loadConfig();
 loadTrackedCurators();
 if (!ADMIN_MODE) document.querySelectorAll(".admin-only").forEach((el) => { el.hidden = true; });
