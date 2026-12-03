@@ -104,7 +104,7 @@ Role selects the workspace only; on-chain permissions still decide who can manag
 
 Tier and record are UI interpretations of on-chain state, not additional contract fields. Tier is derived from reputation (`Seed` 40-49, `Active` 50-69, `Elite` 70+), and record is score plus report count. The demo stake has no withdrawal path. The activity feed only shows events the contracts actually emit.
 
-Test tokens have a public `mint`. Replace `YOUR_WALLET` and mint both tokens before depositing:
+Test tokens have a public `mint`. In the dashboard, click **Mint test tokens** in the token banner, deposit card, or market simulator and confirm the two wallet prompts. CLI alternative — replace `YOUR_WALLET` and mint both tokens before depositing:
 
 ```sh
 cast send 0x0BfDc19147ae322E9f94711f903a07869E1cCefa "mint(address,uint256)" YOUR_WALLET 1000000000000000000000 --rpc-url "$RPC_URL" --private-key "0x${PRIVATE_KEY#0x}"
