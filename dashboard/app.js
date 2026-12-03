@@ -9,6 +9,7 @@ const ERC20_ABI = [
   "function approve(address spender, uint256 amount) returns (bool)",
   "function balanceOf(address account) view returns (uint256)",
   "function mint(address to, uint256 amount)",
+  "function transfer(address to, uint256 amount) returns (bool)",
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -887,12 +888,24 @@ $("depositBtn").onclick = async () => {
     );
   }, "Deposit");
 };
+$("maxWithdrawBtn").onclick = async () => {
+  try {
+    if (!userAddress || !provider) { status("Connect wallet first", "error"); return; }
+    const c = contracts();
+    const shares = await c.vault.balanceOf(userAddress);
+    $("withdrawShares").value = formatUnits(shares, 18);
+  } catch (e) { status(`Could not read shares: ${e.shortMessage || e.message}`, "error"); }
+};
 $("withdrawBtn").onclick = async () => {
   if (!requireConfig()) return;
   await write(async () => {
     const c = contracts();
+    const requested = parseUnits($("withdrawShares").value || "0", 18);
+    if (requested <= 0n) throw new Error("Enter share amount");
+    const owned = await c.vault.balanceOf(userAddress);
+    if (requested > owned) throw new Error(`Insufficient shares. You have ${formatUnits(owned, 18)}`);
     return c.vault.withdraw(
-      parseUnits($("withdrawShares").value, 18),
+      requested,
       parseUnits($("withdrawMin0").value || "0", 18),
       parseUnits($("withdrawMin1").value || "0", 18),
       deadline("withdrawDeadline")

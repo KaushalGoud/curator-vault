@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CuratorVault — Curated Liquidity</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20" />
+  <link rel="stylesheet" href="./style.css?v=22" />
 </head>
 <body class="pre-app">
   <div class="shell">
     <header class="topbar">
       <div class="brand">
-        <span class="logo"><img src="./assets/logo.svg?v=20" alt="" /></span>
+        <span class="logo"><img src="./assets/logo.svg?v=22" alt="" /></span>
         <div>
           <h1>CuratorVault</h1>
           <p>Curated liquidity, measured on-chain</p>
@@ -379,7 +379,10 @@
             <div class="card action-card">
               <h3>Withdraw</h3>
               <div class="balance-row"><span>Your shares</span><strong id="balShares">—</strong></div>
-              <label>Shares to withdraw<input id="withdrawShares" type="number" value="50" /></label>
+              <div class="inline-actions" style="margin-bottom:8px">
+                <button id="maxWithdrawBtn" class="btn small depositor-only" type="button">Max</button>
+              </div>
+              <label>Shares to withdraw<input id="withdrawShares" type="number" step="any" min="0" value="50" /></label>
               <div class="field-row">
                 <label>Min T0 out<input id="withdrawMin0" type="number" value="0" /></label>
                 <label>Min T1 out<input id="withdrawMin1" type="number" value="0" /></label>
@@ -554,6 +557,6 @@
   </div>
 
   <div id="status" class="status" aria-live="polite"></div>
-  <script type="module" src="./app.js?v=20"></script>
+  <script type="module" src="./app.js?v=22"></script>
 </body>
 </html>
